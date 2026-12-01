@@ -1,4 +1,5 @@
-/* Catalogue de sorts commun : fusionne la liste de Druide d'Antoine (sorts-druide.js) et les sorts du SRD 5.2.1 (sorts-srd.js). */
+/* Catalogue de sorts commun : fusionne la liste de Druide d'Antoine (sorts-druide.js), les sorts du SRD 5.2.1 (sorts-srd.js)
+   et les sorts du Manuel des joueurs absents du SRD (sorts-phb.js). */
 "use strict";
 /* Chaque entrée de CATALOG reçoit :
    - cls : les classes qui ont accès au sort ;
@@ -33,6 +34,12 @@ const SRD_ATTRIBUTION = 'Cette œuvre inclut du matériel issu du System Referen
       eff: summary(txt), txt, cls: classes
     });
   });
+  /* Manuel des joueurs hors SRD : classes des sorts déjà connus, puis les autres (nom français non officiel, résumé maison). */
+  for (const en in PHB_CLASSES) { const c = CATALOG.find(x => x.en === en); if (c) c.cls = PHB_CLASSES[en].split(','); }
+  PHB_SPELLS.forEach(([lvl, name, en, sc, sp, cast, range, dur, eff, cls]) => CATALOG.push({
+    lvl, name, en, sc, c: sp.includes('C'), r: sp.includes('R'), m: sp.includes('M'), cast, range, dur,
+    eff: eff + ' (Résumé — détails dans le Manuel des joueurs.)', txt: '', cls: cls.split(','), phb: true
+  }));
   CATALOG.sort((a, b) => a.lvl - b.lvl || a.name.localeCompare(b.name, 'fr'));
 }
 /* Sorts du catalogue accessibles à une classe (toutes classes si elle est inconnue). */
