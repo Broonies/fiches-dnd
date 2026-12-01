@@ -430,7 +430,7 @@ function tSpells(){
   </div>
   ${prepCount>prepMax?`<div class="warnbox">Tu as ${prepCount} sorts préparés pour ${prepMax} autorisés au niveau ${S.level}. Décoche-en ${prepCount-prepMax} (rond vert à gauche). Les sorts dorés sont toujours préparés et ne comptent pas.</div>`:''}
   </div>
-  <div class="row" style="margin-bottom:12px">${isDruid()?`<button class="btn pri" data-act="grimOpen">${ic('book',16)}Liste du druide</button>`:''}${editing||!isDruid()?'<button class="btn" data-act="addSpell">+ Ajouter un sort</button>':''}</div>
+  <div class="row" style="margin-bottom:12px">${CL()&&CL().cast?`<button class="btn pri" data-act="grimOpen">${ic('book',16)}Liste de sorts</button>`:''}${editing||!(CL()&&CL().cast)?'<button class="btn" data-act="addSpell">+ Ajouter un sort</button>':''}</div>
   ${!isDruid()&&CL()&&CL().cast?`<div class="small muted" style="margin:-4px 0 12px">La liste de sorts intégrée n'existe que pour le druide : ajoute tes sorts de ${esc(S.cls)} avec « Ajouter un sort », puis complète-les en mode Modifier.</div>`:''}
   ${CL()&&!CL().cast?`<div class="card"><div class="muted">Un ${esc(S.cls)} ne lance pas de sorts (sauf sous-classe ou don). Tu peux quand même en ajouter.</div></div>`:''}
   ${S.shape&&S.level<18?`<div class="warnbox" style="margin-bottom:12px">🐾 Sous Forme sauvage : seuls tes sorts du Cercle de la Lune peuvent être lancés.</div>`:''}`;
@@ -442,6 +442,7 @@ function tSpells(){
   html+=`<div class="warnbox">⚠️ Une seule concentration à la fois : lancer un nouveau sort de concentration met fin au précédent. ● doré = toujours préparé · ● vert = préparé (compte dans la limite).</div>`;
   return html;
 }
+const srdDetails = t => t ? `<details class="srdtxt"><summary>Texte complet (SRD 5.2.1)</summary><div>${esc(t)}</div></details>` : '';
 function spellRow(s,i){
   const tags=`${s.c?'<span class="tag c">C</span>':''}${s.r?'<span class="tag r">R</span>':''}${s.m?'<span class="tag m">M</span>':''}${s.src?`<span class="tag src">${esc(s.src)}</span>`:''}`;
   const lvl=+s.lvl||0;
@@ -452,6 +453,7 @@ function spellRow(s,i){
       <div class="nm"><button class="eqbtn ${s.fav?'on':''}" data-act="favT" data-arg="${i}" title="${s.fav?'Retirer des favoris (écran Combat)':'Ajouter aux favoris (écran Combat)'}" aria-label="Favori" style="font-size:16px;vertical-align:-1px;margin-right:4px">${s.fav?'★':'☆'}</button>${esc(s.name)}${s.en?` <span class="muted small" style="font-weight:400">(${esc(s.en)})</span>`:''}${tags}</div>
       <div class="meta">${esc(s.cast)} · ${esc(s.range)} · ${esc(s.dur)}</div>
       <div class="eff">${esc(s.eff)}</div>
+      ${editing?"":srdDetails((catalogEntry(s.name)||{}).txt)}
       ${editing?`<div class="ed">
         <label>Nom ${I(`spells.${i}.name`)}</label><label>Niveau ${I(`spells.${i}.lvl`,{num:1})}</label>
         <label>Incantation ${I(`spells.${i}.cast`)}</label><label>Portée ${I(`spells.${i}.range`)}</label><label>Durée ${I(`spells.${i}.dur`)}</label>
@@ -716,7 +718,7 @@ function tNotes(){
 }
 
 function tOpts(){
-  return `<div class="card"><h3>Sauvegarde</h3>
+  return `<div class="card"><h3>Sources</h3><div class="small muted">${esc(SRD_ATTRIBUTION)}</div></div><div class="card"><h3>Sauvegarde</h3>
     <div class="li"><span>État</span><span class="sync ${STANDALONE&&status==='offline'?'online':status}"><i></i> ${statusText()}</span></div>
     <div class="small muted" style="margin-top:6px">${STANDALONE?'Chaque modification est enregistrée automatiquement sur cet appareil (dans le navigateur / l\'application). Pour passer d\'un appareil à l\'autre, utilise Exporter puis Importer plus bas. Pense à exporter de temps en temps : c\'est ta sauvegarde.':'La fiche est enregistrée en ligne automatiquement et se synchronise entre tes appareils. Si tu la partages (bouton Partager de la page), les personnes en lecture seule la voient sans pouvoir la modifier.'}</div>
   </div>

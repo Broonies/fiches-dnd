@@ -30,3 +30,11 @@ Le code est réparti en plusieurs fichiers : `index.html`, la feuille de style `
 
 - Si tu vides les données du navigateur ou désinstalles l'app, les personnages de cet appareil sont effacés : **exporte régulièrement**.
 - Les modifications faites sur un appareil n'apparaissent pas automatiquement sur l'autre : exporte / importe après chaque séance.
+
+## Sorts et licence
+
+Le catalogue de sorts réunit la liste de Druide d’origine (`js/sorts-druide.js`) et les 339 sorts du SRD 5.2.1 en français (`js/sorts-srd.js`), fusionnés par `js/catalogue.js`. La fenêtre « Liste de sorts » n’affiche que les sorts de la classe du personnage, avec le texte complet du SRD quand il existe.
+
+`js/sorts-srd.js` est généré, ne le modifie pas à la main : télécharge le PDF officiel (lien sur https://www.dndbeyond.com/srd), puis lance `pdftotext -enc UTF-8 FR_SRD_CC_v5.2.1.pdf srd.txt` et `node tools/generer-sorts-srd.js srd.txt`.
+
+Cette œuvre inclut du matériel issu du System Reference Document 5.2.1 (« SRD 5.2.1 ») de Wizards of the Coast LLC, disponible à l’adresse https://www.dndbeyond.com/srd. Le SRD 5.2.1 est régi par la Licence Creative Commons Attribution 4.0 International, disponible à l’adresse https://creativecommons.org/licenses/by/4.0/legalcode.
