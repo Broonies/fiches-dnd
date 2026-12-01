@@ -33,7 +33,7 @@ Le code est réparti en plusieurs fichiers : `index.html`, la feuille de style `
 
 ## Sorts et licence
 
-Le catalogue de sorts réunit la liste de Druide d’origine (`js/sorts-druide.js`) et les 339 sorts du SRD 5.2.1 en français (`js/sorts-srd.js`), fusionnés par `js/catalogue.js`. La fenêtre « Liste de sorts » n’affiche que les sorts de la classe du personnage, avec le texte complet du SRD quand il existe.
+Le catalogue de sorts réunit la liste de Druide d’origine (`js/sorts-druide.js`) et les 339 sorts du SRD 5.2.1 en français (`js/sorts-srd.js`), fusionnés par `js/catalogue.js`. `js/sorts-phb.js` ajoute les 41 sorts du Manuel des joueurs 2024 absents du SRD : seules leurs caractéristiques de jeu sont reprises, les résumés sont rédigés pour l’appli et **leurs noms français ne sont pas les noms officiels** (à corriger d’après le Manuel en VF). La fenêtre « Liste de sorts » n’affiche que les sorts de la classe du personnage, avec le texte complet du SRD quand il existe.
 
 `js/sorts-srd.js` est généré, ne le modifie pas à la main : télécharge le PDF officiel (lien sur https://www.dndbeyond.com/srd), puis lance `pdftotext -enc UTF-8 FR_SRD_CC_v5.2.1.pdf srd.txt` et `node tools/generer-sorts-srd.js srd.txt`.
 

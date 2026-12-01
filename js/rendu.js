@@ -431,7 +431,6 @@ function tSpells(){
   ${prepCount>prepMax?`<div class="warnbox">Tu as ${prepCount} sorts préparés pour ${prepMax} autorisés au niveau ${S.level}. Décoche-en ${prepCount-prepMax} (rond vert à gauche). Les sorts dorés sont toujours préparés et ne comptent pas.</div>`:''}
   </div>
   <div class="row" style="margin-bottom:12px">${CL()&&CL().cast?`<button class="btn pri" data-act="grimOpen">${ic('book',16)}Liste de sorts</button>`:''}${editing||!(CL()&&CL().cast)?'<button class="btn" data-act="addSpell">+ Ajouter un sort</button>':''}</div>
-  ${!isDruid()&&CL()&&CL().cast?`<div class="small muted" style="margin:-4px 0 12px">La liste de sorts intégrée n'existe que pour le druide : ajoute tes sorts de ${esc(S.cls)} avec « Ajouter un sort », puis complète-les en mode Modifier.</div>`:''}
   ${CL()&&!CL().cast?`<div class="card"><div class="muted">Un ${esc(S.cls)} ne lance pas de sorts (sauf sous-classe ou don). Tu peux quand même en ajouter.</div></div>`:''}
   ${S.shape&&S.level<18?`<div class="warnbox" style="margin-bottom:12px">🐾 Sous Forme sauvage : seuls tes sorts du Cercle de la Lune peuvent être lancés.</div>`:''}`;
   for(let L=0;L<=maxLvl;L++){
