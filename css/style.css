@@ -100,6 +100,11 @@ input[type=checkbox]{accent-color:#6aaa48;width:16px;height:16px;vertical-align:
 .spell .nm{font-weight:700;color:var(--hi);font-size:16px}
 .spell .meta{font-size:13px;color:var(--mut)}
 .spell .eff{font-size:14px;color:#a8c890;margin-top:2px}
+.actgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actgrid .btn{justify-content:center;font-weight:700;min-height:52px}
+.act-dmg{border-color:rgba(230,100,80,.6)!important;background:rgba(230,100,80,.12)!important}.act-heal{border-color:rgba(120,210,120,.6)!important;background:rgba(120,210,120,.12)!important}
+.act-boost{border-color:rgba(230,200,90,.6)!important;background:rgba(230,200,90,.12)!important}.act-env{border-color:rgba(140,170,230,.6)!important;background:rgba(140,170,230,.12)!important}
+.actmodal .ed{display:flex;flex-direction:column;gap:10px}.actmodal .ed label{display:flex;flex-direction:column;gap:4px}.actmodal .ed label.ck{flex-direction:row;align-items:center}
+.feed{margin-top:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px;max-height:220px;overflow:auto}
 .combat-banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:8px auto;max-width:1200px;padding:8px 12px;border:1px solid rgba(230,120,90,.55);border-radius:12px;background:rgba(230,120,90,.12);font-weight:600}
 .allies{display:flex;flex-direction:column;gap:6px}.allie{display:grid;grid-template-columns:54px minmax(0,1.3fr) minmax(0,1.4fr) 44px;grid-template-areas:"ini qui pv ca" "ini et et et";gap:2px 10px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--card2)}
 .allie.moi{outline:1px solid var(--leaf)}.allie.ko{opacity:.75;outline:1px solid #d66}.allie .ini{grid-area:ini;text-align:center}.allie .ini input{width:50px;text-align:center}.allie .ini b{font-size:18px}

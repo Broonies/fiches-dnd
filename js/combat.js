@@ -10,7 +10,8 @@ function combatStats() {
     hp: +S.hp.current || 0, max: hpMax(), temp: +S.hp.temp || 0, ac: ac(),
     cond: (S.conditions || []).slice(0, 12), conc: S.conc || '', shape: S.shape || '',
     shapeHp: sd && sd.hp != null ? sd.hp : null, exh: +S.exhaustion || 0,
-    death: S.hp.current <= 0 ? { s: +S.death.s || 0, f: +S.death.f || 0 } : null
+    death: S.hp.current <= 0 ? { s: +S.death.s || 0, f: +S.death.f || 0 } : null,
+    feed: (S.log || []).filter(e => e.t >= (+S.combat.since || 0)).slice(-8).map(e => ({ t: e.t, m: String(e.m).slice(0, 160) }))
   };
 }
 const dansCombat = () => !!(combat && curId && participants.some(p => p.character_id === curId && p.user_id === sbUid));
@@ -35,7 +36,7 @@ function combatSync() {
     S.combat.inst = null; combatOrig.end();
   } else if (dansCombat()) {
     if (!S.combat.on || S.combat.inst !== combat.id) {
-      S.combat.on = true; S.combat.round = combat.round; S.combat.inst = combat.id; S.turn = { a: false, b: false, r: false };
+      S.combat.on = true; S.combat.round = combat.round; S.combat.inst = combat.id; S.combat.since = Date.now(); S.turn = { a: false, b: false, r: false };
       commit(`⚔️ Combat ! Round ${combat.round}. Note ton initiative.`);
       combatFlash(); tab = 'combat'; if (location.hash !== '#combat') location.hash = 'combat';
     }
@@ -140,7 +141,7 @@ function combatBanner() {
 function groupeCard() {
   if (!campagne || !dansCombat()) return '';
   return `<div class="card"><h3>Groupe <span class="r small muted">Round ${combat.round}</span></h3>
-    <div class="allies">${triInit().map(p => participantRow(p, false)).join('')}</div>
+    <div class="allies">${triInit().map(p => participantRow(p, false)).join('')}</div>${journalCombat()}
     <div class="row" style="margin-top:8px;justify-content:flex-end"><button class="btn sm" data-act="combatLeave">Quitter le combat</button></div></div>`;
 }
 function ecranInstance() {
@@ -148,7 +149,7 @@ function ecranInstance() {
   return `<main style="max-width:760px;margin:0 auto;padding:16px">
     <div class="row" style="justify-content:space-between;align-items:center"><h1 style="font-family:Cinzel,serif;margin:8px 0">⚔ ${combat ? 'Round ' + combat.round : 'Combat'}</h1><button class="btn" data-act="combatBack">Retour à la fiche</button></div>
     <div class="small muted" style="margin-bottom:10px">${esc(campagne ? campagne.name : '')} · alliés seulement, classés par initiative. Chacun met à jour sa propre fiche.</div>
-    <div class="card"><div class="allies big">${liste}</div></div>
+    <div class="card"><div class="allies big">${liste}</div>${combat ? journalCombat() : ''}</div>
     ${combat ? `<div class="row" style="justify-content:flex-end;gap:6px">${dansCombat() ? '' : (peutJouer() ? `<button class="btn pri" data-act="combatJoin">Rejoindre avec ${esc(S.name)}</button>` : '')}<button class="btn" data-act="nextRound" ${dansCombat() ? '' : 'disabled title="Rejoins le combat pour faire avancer les rounds"'}>Round suivant</button><button class="btn danger" data-act="combatEnd" ${dansCombat() ? '' : 'disabled'}>${confirmKey === 'combatEnd' ? 'Confirmer la fin ?' : 'Fin du combat'}</button></div>` : ''}
   </main>`;
 }
