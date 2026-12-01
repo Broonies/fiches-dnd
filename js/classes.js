@@ -50,7 +50,7 @@ function m2ft(t){ if(t==null) return t; return String(t)
   .replace(/(\d+(?:[,.]\d+)?)\s*km\b/g,(_,n)=>Math.round(parseFloat(n.replace(',','.'))/1.6)+' miles')
   .replace(/(\d+(?:[,.]\d+)?)\s*(?:mètres?|m)(?![a-zA-Zà-ÿ0-9])/g,(_,n)=>Math.round(parseFloat(n.replace(',','.'))/0.3).toLocaleString('fr-FR')+' ft'); }
 function deepFt(o){ if(typeof o==='string') return m2ft(o); if(Array.isArray(o)) return o.map(deepFt); if(o&&typeof o==='object'){ const r={}; for(const k in o) r[k]=deepFt(o[k]); return r; } return o; }
-CATALOG.forEach(c=>{ c.range=m2ft(c.range); c.eff=m2ft(c.eff); });
+CATALOG.forEach(c=>{ c.range=m2ft(c.range); c.eff=m2ft(c.eff); c.txt=m2ft(c.txt); });
 for(let i=0;i<BEASTS.length;i++) BEASTS[i]=deepFt(BEASTS[i]);
 function toFtState(o){
   o.speed=m2ft(o.speed);

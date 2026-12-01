@@ -100,6 +100,7 @@ input[type=checkbox]{accent-color:#6aaa48;width:16px;height:16px;vertical-align:
 .spell .nm{font-weight:700;color:var(--hi);font-size:16px}
 .spell .meta{font-size:13px;color:var(--mut)}
 .spell .eff{font-size:14px;color:#a8c890;margin-top:2px}
+.srdtxt{margin-top:4px;font-size:13px}.srdtxt summary{cursor:pointer;color:var(--mut)}.srdtxt div{white-space:pre-line;margin-top:4px;line-height:1.45}
 .prep{width:18px;height:18px;border-radius:50%;border:2px solid var(--mut);background:transparent;cursor:pointer;flex-shrink:0;margin-top:3px;padding:0}
 .prep.on{background:var(--mut)}
 .prep.always{background:var(--gold);border-color:var(--gold);cursor:default}
