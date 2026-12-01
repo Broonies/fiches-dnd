@@ -64,7 +64,7 @@ const A = {
     const r=roster.find(x=>x.id===id); roster=roster.filter(x=>x.id!==id); cacheRoster();
     try{ localStorage.removeItem(sheetKey(id)); localStorage.removeItem(portKey(id)); }catch(e){}
     if(dbNS&&!readOnly){ try{ await dbNS.doc(sheetPath(id)).delete(); await dbNS.doc(portPath(id)).delete(); await rosterRef.set({list:roster}); }catch(e){ toast('Suppression en ligne impossible.'); } }
-    if(id===curId){ await switchChar(roster[0].id); modal={type:'chars',mode:'blank',cls:'Guerrier',level:1,from:curId,name:''}; }
+    if(id===curId){ if(roster.length) await switchChar(roster[0].id); else curId=null; modal={type:'chars',mode:'blank',cls:'Guerrier',level:1,from:curId,name:''}; }
     render(); toast(`${r?r.name:'Personnage'} supprimé.`); },
   async charCreate(){ const M=modal; let data;
     if(M.mode==='copy'){ const src=M.from||curId;
@@ -75,7 +75,7 @@ const A = {
       if(!(M.name||'').trim()) return toast('Donne un nom au personnage.');
       data=blankChar({name:M.name.trim(),species:M.species,cls:M.cls||'Guerrier',subclass:M.subclass,level:M.level,background:M.background,stats:Object.fromEntries(SK.map(k=>[k,M['st_'+k]||10]))});
     }
-    const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    const id=newCharId();
     try{ localStorage.setItem(sheetKey(id),JSON.stringify(data)); }catch(e){}
     ensureRoster(); roster.push(summ(id,data)); cacheRoster();
     if(dbNS&&!readOnly){ try{ await dbNS.doc(sheetPath(id)).set({data:clone(data),updatedAt:new Date().toISOString()}); await rosterRef.set({list:roster}); }catch(e){ toast('Création enregistrée sur cet appareil seulement.'); } }

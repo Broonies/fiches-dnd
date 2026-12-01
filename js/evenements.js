@@ -40,7 +40,10 @@ async function importAllFile(file){
   try{ d=JSON.parse(await file.text()); }catch(e){ return toast('Fichier illisible.'); }
   if(!d||d.app!=='fiches-dnd'||!d.chars||typeof d.chars!=='object') return toast('Ce fichier n\'est pas une sauvegarde de personnages.');
   let n=0;
-  for(const [id,c] of Object.entries(d.chars)){
+  const idMap={};
+  for(const [id0,c] of Object.entries(d.chars)){
+    if(!/^[a-z0-9-]{1,40}$/i.test(id0)) continue;
+    const id=idMap[id0]=campagne?newCharId():id0;
     if(!/^[a-z0-9-]{1,40}$/i.test(id)||!c||!c.data||!c.data.stats) continue;
     const data=migrate(c.data); n++;
     try{ localStorage.setItem(sheetKey(id),JSON.stringify(data)); if(c.portrait&&/^data:image\/(jpeg|png|webp);base64,/.test(c.portrait)) localStorage.setItem(portKey(id),c.portrait); }catch(e){}
@@ -48,7 +51,8 @@ async function importAllFile(file){
     if(dbNS&&!readOnly){ try{ await dbNS.doc(sheetPath(id)).set({data:clone(data),updatedAt:new Date().toISOString()}); if(c.portrait) await dbNS.doc(portPath(id)).set({img:c.portrait,updatedAt:new Date().toISOString()}); }catch(e){} }
   }
   cacheRoster(); if(rosterRef&&!readOnly) rosterRef.set({list:roster}).catch(()=>{});
-  const target=d.current&&d.chars[d.current]?d.current:Object.keys(d.chars)[0];
+  const t0=d.current&&d.chars[d.current]?d.current:Object.keys(d.chars)[0], target=idMap[t0]||t0;
+  if(!n) return toast('Aucun personnage valide dans ce fichier.');
   if(target===curId){ S=loadLocal(curId)||S; try{ portrait=localStorage.getItem(portKey(curId))||''; }catch(e){} render(); }
   else await switchChar(target);
   toast(`${n} personnage(s) importé(s).`);
@@ -88,7 +92,7 @@ function logBind(p,old){
 app.addEventListener('change',e=>{
   const el=e.target;
   if(el.id==='portraitFile'||el.id==='portraitFile2'){ onPortraitFile(el.files&&el.files[0]); return; }
-  if(el.id==='importAllFile'){ importAllFile(el.files&&el.files[0]); el.value=''; return; }
+  if(el.id==='importAllFile'||el.id==='importAllFile2'){ importAllFile(el.files&&el.files[0]); el.value=''; return; }
   if(el.dataset.bind){ applyBind(el); logBind(el.dataset.bind, focusOld[el.dataset.bind]); focusOld[el.dataset.bind]=getP(el.dataset.bind);
     if(preFocus&&preFocus!==JSON.stringify(S)) pushUndo(preFocus); preFocus=JSON.stringify(S); save(); setTimeout(render,0); }
   else if(el.dataset.mbind && modal){ if(el.dataset.pick){ const k=el.dataset.mbind; if(el.value==='__autre'){ uiOther[k]=true; modal[k]=''; } else { uiOther[k]=false; modal[k]=el.value; } setTimeout(render,0); return; } modal[el.dataset.mbind]=el.type==='checkbox'?el.checked:el.value; if(el.tagName==='SELECT'||el.type==='checkbox') setTimeout(render,0); }

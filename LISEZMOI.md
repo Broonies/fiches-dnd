@@ -38,3 +38,12 @@ Le catalogue de sorts réunit la liste de Druide d’origine (`js/sorts-druide.j
 `js/sorts-srd.js` est généré, ne le modifie pas à la main : télécharge le PDF officiel (lien sur https://www.dndbeyond.com/srd), puis lance `pdftotext -enc UTF-8 FR_SRD_CC_v5.2.1.pdf srd.txt` et `node tools/generer-sorts-srd.js srd.txt`.
 
 Cette œuvre inclut du matériel issu du System Reference Document 5.2.1 (« SRD 5.2.1 ») de Wizards of the Coast LLC, disponible à l’adresse https://www.dndbeyond.com/srd. Le SRD 5.2.1 est régi par la Licence Creative Commons Attribution 4.0 International, disponible à l’adresse https://creativecommons.org/licenses/by/4.0/legalcode.
+
+## Campagnes (Supabase)
+
+Au démarrage, l’appli propose de créer ou de rejoindre une campagne (pseudo + code à 6 caractères), ou de rester sur les fiches de l’appareil. Les fiches d’une campagne sont enregistrées en ligne sur Supabase et partagées avec tout le groupe ; chacun ne peut modifier que les siennes (connexion anonyme propre à chaque appareil).
+
+- Schéma de la base : `supabase/001_campagnes.sql` (à exécuter dans le SQL Editor de Supabase), annulation : `supabase/001_campagnes_annulation.sql`.
+- Dans Supabase, activer Authentication → Sign In / Providers → **Allow anonymous sign-ins**.
+- L’adresse du projet et la clé publique sont dans `js/campagne.js` (elles sont faites pour être publiques).
+- Si un appareil perd ses données de navigateur, il ne peut plus modifier ses fiches : exporte-les régulièrement.

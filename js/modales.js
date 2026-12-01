@@ -80,16 +80,16 @@ function renderModal(){
   }
   if(modal.type==='chars'){
     const M=modal;
-    const list=roster.length?roster:[summ(curId,S)];
+    const list=campagne?roster:(roster.length?roster:[summ(curId,S)]), mine=x=>!campagne||x.owner===sbUid;
     return `<div class="overlay" data-act="modalBg"><div class="modal" style="max-width:600px">
       <h2>Personnages</h2>
       <div class="sec" style="border-top:none;padding-top:0">${list.map(x=>`<div class="qrow">
         <span style="width:40px;height:40px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--leaf);flex:none;overflow:hidden">${x.id===curId&&portraitOK()?'<img src="@@PORTRAIT@@" alt="" style="width:100%;height:100%;object-fit:cover">':esc((x.name||'?').slice(0,1).toUpperCase())}</span>
-        <div class="t"><b>${esc(x.name)}${x.id===curId?' <span class="tag src">ouvert</span>':''}</b><span>${esc([x.species,x.cls,x.sub].filter(Boolean).join(' · '))} · niv ${x.level}</span></div>
-        ${x.id===curId?'':`<button class="btn sm pri" data-act="charOpen" data-arg="${esc(x.id)}">Ouvrir</button>`}
+        <div class="t"><b>${esc(x.name)}${x.id===curId?' <span class="tag src">ouvert</span>':''}</b><span>${esc([x.species,x.cls,x.sub].filter(Boolean).join(' · '))} · niv ${x.level}${campagne?' · '+esc(x.pseudo||'?'):''}</span></div>
+        ${x.id===curId?'':`<button class="btn sm pri" data-act="charOpen" data-arg="${esc(x.id)}">${mine(x)?'Ouvrir':'Voir'}</button>`}
         <button class="btn sm" data-act="charDup" data-arg="${esc(x.id)}">Dupliquer</button>
-        ${list.length>1?`<button class="btn sm danger" data-act="charDel" data-arg="${esc(x.id)}">${confirmKey==='cdel:'+x.id?'Confirmer ?':'Supprimer'}</button>`:''}
-      </div>`).join('')}</div>
+        ${(campagne?mine(x):list.length>1)?`<button class="btn sm danger" data-act="charDel" data-arg="${esc(x.id)}">${confirmKey==='cdel:'+x.id?'Confirmer ?':'Supprimer'}</button>`:''}
+      </div>`).join('')}${list.length?'':'<div class="small muted">Aucun personnage dans cette campagne : crée le tien ou importe un fichier.</div>'}</div>
       <div class="sec"><h4>Nouveau personnage</h4>
         <div class="radio" style="margin-bottom:10px"><button class="btn ${M.mode!=='copy'?'on':''}" data-act="mset" data-arg="mode:blank">Fiche vierge</button><button class="btn ${M.mode==='copy'?'on':''}" data-act="mset" data-arg="mode:copy">Copie d'un personnage</button></div>
         ${M.mode==='copy'?`<div class="ed"><label>Copier <select data-mbind="from">${list.map(x=>`<option value="${esc(x.id)}" ${M.from===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label><label>Nom du nouveau <input data-mbind="name" type="text" value="${esc(M.name||'')}" placeholder="ex. Daelynn"></label></div>`
@@ -104,7 +104,7 @@ function renderModal(){
         </div>
         <div class="small muted" style="margin-top:6px">Jets de sauvegarde, dé de vie, emplacements de sort et capacités de classe sont remplis selon la classe (règles 2024). Compétences, équipement et sorts se complètent ensuite en mode Modifier.</div>`}
       </div>
-      <div class="sec row" style="justify-content:flex-end"><button class="btn" data-act="modalClose">Fermer</button><button class="btn pri" data-act="charCreate">${M.mode==='copy'?'Créer la copie':'Créer le personnage'}</button></div>
+      <div class="sec row" style="justify-content:flex-end"><button class="btn" data-act="importAllPick2">⬆ Importer un fichier JSON</button><input type="file" id="importAllFile2" accept=".json,application/json" style="display:none"><button class="btn" data-act="modalClose">Fermer</button><button class="btn pri" data-act="charCreate">${M.mode==='copy'?'Créer la copie':'Créer le personnage'}</button></div>
     </div></div>`;
   }
   if(modal.type==='rest'){
