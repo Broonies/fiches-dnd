@@ -48,3 +48,7 @@ Au démarrage, l’appli propose de créer ou de rejoindre une campagne (pseudo 
 - Dans Supabase, activer Authentication → Sign In / Providers → **Allow anonymous sign-ins**.
 - L’adresse du projet et la clé publique sont dans `js/campagne.js` (elles sont faites pour être publiques).
 - Si un appareil perd ses données de navigateur, il ne peut plus modifier ses fiches : exporte-les régulièrement.
+
+## Objets maison
+
+Dans le Sac, « Nouvel objet maison » crée un objet inventé par le MJ. Son crayon ouvre l’éditeur : description, harmonisation requise, charges (avec leur recharge) et modificateurs (CA, caractéristique en bonus ou fixée, jets de sauvegarde, compétence, attaques et dégâts avec une arme, attaques et DD des sorts, initiative, vitesse, PV max, résistance, immunité, avantage, autre effet). Les bonus s’appliquent tout seuls à la fiche tant que l’objet est équipé (★) et, s’il le demande, harmonisé ; une valeur négative fait une malédiction. Les résistances et immunités sont visibles par les alliés en combat.

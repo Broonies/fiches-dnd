@@ -1,5 +1,5 @@
-const CACHE = 'fiches-dnd-v7';
-const SHELL = ['./', 'index.html', 'css/style.css', 'js/vendor/supabase-2.120.0.js', 'js/campagne.js', 'js/sorts-druide.js', 'js/sorts-srd.js', 'js/sorts-phb.js', 'js/catalogue.js', 'js/classes.js', 'js/regles-druide.js', 'js/personnage-defaut.js', 'js/etat.js', 'js/outils.js', 'js/sauvegarde.js', 'js/rendu.js', 'js/modales.js', 'js/actions.js', 'js/evenements.js', 'js/campagne-ui.js', 'js/combat.js', 'js/vue-combat.js', 'js/demarrage.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'portrait.jpg', 'antwan.jpg'];
+const CACHE = 'fiches-dnd-v8';
+const SHELL = ['./', 'index.html', 'css/style.css', 'js/vendor/supabase-2.120.0.js', 'js/campagne.js', 'js/sorts-druide.js', 'js/sorts-srd.js', 'js/sorts-phb.js', 'js/catalogue.js', 'js/classes.js', 'js/objets.js', 'js/regles-druide.js', 'js/personnage-defaut.js', 'js/etat.js', 'js/outils.js', 'js/sauvegarde.js', 'js/rendu.js', 'js/modales.js', 'js/actions.js', 'js/evenements.js', 'js/campagne-ui.js', 'js/combat.js', 'js/vue-combat.js', 'js/objets-ui.js', 'js/demarrage.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'portrait.jpg', 'antwan.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

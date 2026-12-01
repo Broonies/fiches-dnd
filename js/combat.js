@@ -11,6 +11,7 @@ function combatStats() {
     cond: (S.conditions || []).slice(0, 12), conc: S.conc || '', shape: S.shape || '',
     shapeHp: sd && sd.hp != null ? sd.hp : null, exh: +S.exhaustion || 0,
     death: S.hp.current <= 0 ? { s: +S.death.s || 0, f: +S.death.f || 0 } : null,
+    res: modTextes('res'), imm: modTextes('imm'),
     feed: (S.log || []).filter(e => e.t >= (+S.combat.since || 0)).slice(-8).map(e => ({ t: e.t, m: String(e.m).slice(0, 160) }))
   };
 }
@@ -127,7 +128,7 @@ function participantRow(p, big) {
     <div class="qui"><b>${esc(s.name || '?')}</b><span>${esc([s.cls, s.level ? 'niv ' + s.level : '', s.pseudo].filter(Boolean).join(' · '))}</span></div>
     <div class="pv"><div class="bar"><i class="${pct < 34 ? 'low' : ''}" style="width:${pct}%"></i></div><span>${+s.hp || 0} / ${max}${s.temp ? ` <em>+${s.temp}</em>` : ''} PV</span></div>
     <div class="ca"><small>CA</small><b>${s.ac ?? '?'}</b></div>
-    <div class="etats">${[etat, s.shape ? '🐾 ' + s.shape : '', s.conc ? '◈ ' + s.conc : '', s.exh ? 'Épuisement ' + s.exh : ''].concat(s.cond || []).filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join('') || (big ? '<span class="muted small">Aucun état</span>' : '')}</div>
+    <div class="etats">${[etat, s.shape ? '🐾 ' + s.shape : '', s.conc ? '◈ ' + s.conc : '', s.exh ? 'Épuisement ' + s.exh : '', (s.res || []).length ? 'Rés. ' + s.res.join(', ').toLowerCase() : '', (s.imm || []).length ? 'Imm. ' + s.imm.join(', ').toLowerCase() : ''].concat(s.cond || []).filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join('') || (big ? '<span class="muted small">Aucun état</span>' : '')}</div>
   </div>`;
 }
 const triInit = () => participants.slice().sort((a, b) => (b.initiative ?? -99) - (a.initiative ?? -99) || String((a.stats || {}).name).localeCompare(String((b.stats || {}).name)));
