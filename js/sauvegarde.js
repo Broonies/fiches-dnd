@@ -3,16 +3,16 @@
 /* ================= SAUVEGARDE ================= */
 /* « antwan » est l'identifiant historique du premier personnage : ses clés de sauvegarde sont gardées telles quelles pour ne pas perdre les données existantes. */
 let curId='antwan', roster=[], rosterRef=null, dbNS=null, unsubSheet=null, unsubPortrait=null;
-try{ curId=localStorage.getItem('cur-char')||'antwan'; roster=JSON.parse(localStorage.getItem('roster')||'[]'); }catch(e){}
+try{ curId=localStorage.getItem(LSK('cur-char'))||(campagne?null:'antwan'); roster=JSON.parse(localStorage.getItem(LSK('roster'))||'[]'); }catch(e){}
 const sheetKey = id => id==='antwan'?'antwan-sheet':'sheet-'+id;
 const portKey = id => id==='antwan'?'antwan-portrait':'portrait-'+id;
 const sheetPath = id => id==='antwan'?'sheets/antwan':'sheets/'+id;
 const portPath = id => id==='antwan'?'sheets/portrait':'portraits/'+id;
 const summ = (id,o) => ({id,name:o.name||'Sans nom',cls:o.cls||'',sub:o.subclass||'',species:o.species||'',level:+o.level||1});
-function cacheLocal(){ try{ localStorage.setItem(sheetKey(curId),JSON.stringify(S)); }catch(e){} }
-function cacheRoster(){ try{ localStorage.setItem('roster',JSON.stringify(roster)); }catch(e){} }
-function ensureRoster(){ if(!roster.some(x=>x.id===curId)) roster.push(summ(curId,S)); }
-function syncRoster(){ ensureRoster(); const sm=summ(curId,S), i=roster.findIndex(x=>x.id===curId); if(JSON.stringify(roster[i])!==JSON.stringify(sm)){ roster[i]=sm; cacheRoster(); if(rosterRef&&!readOnly) rosterRef.set({list:roster}).catch(()=>{}); } }
+function cacheLocal(){ if(!curId) return; try{ localStorage.setItem(sheetKey(curId),JSON.stringify(S)); }catch(e){} }
+function cacheRoster(){ try{ localStorage.setItem(LSK('roster'),JSON.stringify(roster)); }catch(e){} }
+function ensureRoster(){ if(!curId) return; if(!roster.some(x=>x.id===curId)) roster.push(summ(curId,S)); }
+function syncRoster(){ if(!curId) return; ensureRoster(); const sm=summ(curId,S), i=roster.findIndex(x=>x.id===curId); if(JSON.stringify(roster[i])!==JSON.stringify(sm)){ roster[i]=sm; cacheRoster(); if(rosterRef&&!readOnly) rosterRef.set({list:roster}).catch(()=>{}); } }
 const SPECIES=['Aasimar','Drakéide','Elfe','Gnome','Goliath','Grung','Halfelin','Humain','Nain','Orc','Tieffelin'];
 const BACKGROUNDS=['Acolyte','Artisan','Charlatan','Criminel','Ermite','Fermier','Garde','Guide','Marchand','Marin','Noble','Sage','Saltimbanque','Scribe','Soldat','Voyageur'];
 const uiOther={};
@@ -40,16 +40,16 @@ async function switchChar(id){
   if(id===curId) { modal=null; return render(); }
   cacheLocal();
   if(dirty||saving){ clearTimeout(saveT); try{ await flush(); }catch(e){} }
-  curId=id; try{ localStorage.setItem('cur-char',id); }catch(e){}
+  curId=id; try{ localStorage.setItem(LSK('cur-char'),id); }catch(e){}
   const r=roster.find(x=>x.id===id);
   S=loadLocal(id)||(id==='antwan'?migrate(clone(DEFAULT)):blankChar({name:r?r.name:'…',cls:r?r.cls:'',level:r?r.level:1,stats:{}}));
   try{ portrait=localStorage.getItem(portKey(id))||''; }catch(e){ portrait=''; }
-  undoStack=[]; modal=null; editing=false; confirmKey=null; tab='combat'; sub={combat:'main',perso:'stats',carnet:'journal'};
+  undoStack=[]; modal=null; editing=false; readOnly=false; confirmKey=null; tab='combat'; sub={combat:'main',perso:'stats',carnet:'journal'};
   if(location.hash!=='#combat') location.hash='combat';
   attachChar(); render(); window.scrollTo({top:0}); toast(`Personnage : ${S.name}`);
 }
 function attachChar(){
-  if(!dbNS) return;
+  if(!dbNS||!curId) return;
   if(unsubSheet) unsubSheet(); if(unsubPortrait) unsubPortrait();
   const myId=curId;
   try{ ref=dbNS.doc(sheetPath(myId)); }catch(e){ return; }
@@ -65,7 +65,7 @@ function attachChar(){
   try{ portraitRef=dbNS.doc(portPath(myId)); unsubPortrait=portraitRef.onSnapshot(sn=>{ if(myId!==curId||sn.metadata.hasPendingWrites) return; const d=sn.exists&&sn.data(); const img=d&&typeof d.img==='string'?d.img:''; if(img!==portrait&&(img===''||/^data:image\//.test(img))){ portrait=img; try{ img?localStorage.setItem(portKey(myId),img):localStorage.removeItem(portKey(myId)); }catch(e){} if(!isTyping()) render(); } },()=>{}); }catch(e){}
 }
 function setStatus(s){ status=s; const el=document.getElementById('sync'); if(el){ el.className='sync '+(STANDALONE&&s==='offline'?'online':s); el.lastChild.textContent=' '+statusText(); } }
-const STANDALONE = !(window.claude && typeof window.claude.use==='function');
+const STANDALONE = !campagne && !(window.claude && typeof window.claude.use==='function');
 function statusText(){ return {connecting:'Connexion…',online:'Synchronisé',saving:'Enregistrement…',offline:STANDALONE?'Enregistré sur cet appareil':'Hors ligne (sauvegarde locale)',readonly:'Lecture seule',error:'Erreur de sauvegarde'}[status]||status; }
 function save(){
   cacheLocal();

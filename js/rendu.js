@@ -5,6 +5,7 @@ function render(){
   const ae=document.activeElement, key=ae&&ae.dataset?(ae.dataset.bind||ae.dataset.mbind):null, mk=ae&&ae.dataset&&ae.dataset.mbind?'m':'b';
   let sel=null; try{ sel=[ae.selectionStart,ae.selectionEnd]; }catch(e){}
   const app=document.getElementById('app');
+  if(ecran==='campagnes'){ app.innerHTML=ecranCampagnes(); document.title='Campagnes — fiches D&D'; return; }
   app.innerHTML = m2ft((editing?`<div class="editbar"><span>✏️ Mode édition — tous les champs sont modifiables</span><button class="btn sm" data-act="toggleEdit">Terminer</button></div>`:'')
     + miniBar() + topbar() + navTop() + `<main>${body()}</main>` + navBot() + `<footer>${esc(S.name).toUpperCase()} • ${esc(S.species).toUpperCase()} • ${esc(S.cls).toUpperCase()} ${esc(S.subclass).toUpperCase()} • NIVEAU ${S.level}</footer>` + renderModal()).replace(/(<(h3|button|summary)\b[^>]*>)([\s\S]*?)(<\/\2>)/g,(m0,a,t,inner,c)=>a+inner.replace(/\p{Extended_Pictographic}\uFE0F?\s?/gu,'')+c).split('@@PORTRAIT@@').join(portraitOK()?esc(portraitSrc()):'');
   if(key){
@@ -85,6 +86,7 @@ function topbar(){
       <div class="xpl"><div class="bar"><i style="width:${pct}%;background:var(--gold)"></i></div><span>${xp.toLocaleString('fr-FR')}${S.level<20?' / '+nx.toLocaleString('fr-FR'):''} XP</span></div>
     </div>
     <div class="acts">
+      <button class="btn sm" data-act="campOpen" title="Changer de campagne">${campagne?esc(campagne.name)+' · '+esc(campagne.code):'Campagnes'}</button>
       ${S.combat.on?`<span class="lvchip show-m" style="background:rgba(154,212,110,.14);color:var(--leaf)">${ic('clock',13)}Round ${S.combat.round}</span>`:''}
       ${deskState==='available'?`<button class="btn sm hide-m" data-act="appInstall" title="Installer comme application">${ic('up',16)}Installer</button>`:''}${pwaPrompt?`<button class="btn sm" data-act="pwaInstall" title="Installer l'application">${ic('up',16)}<span class="hide-m">Installer</span></button>`:''}
       <button class="btn sm" data-act="charsOpen" title="Changer ou ajouter un personnage" aria-label="Personnages">${ic('users',16)}<span class="hide-m">Personnages</span></button>
