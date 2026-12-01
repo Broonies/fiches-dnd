@@ -206,9 +206,10 @@ const A = {
   async copyJson(){ const s=clone(S); s.prev=null; try{ await navigator.clipboard.writeText(JSON.stringify(s)); toast('Fiche copiée dans le presse-papiers.'); }catch(e){ importText=JSON.stringify(s); render(); toast('Copie bloquée : le JSON est dans le champ ci-dessous, sélectionne-le.'); } },
   importJson(){ const box=document.getElementById('importBox'); importText=box.value;
     let d; try{ d=JSON.parse(importText); }catch(e){ return toast('JSON invalide.'); }
+    if(d&&d.abilities&&(d.skillProf||d.saveProf)) d=depuisDaelynn(d);
     if(!d||typeof d!=='object'||!d.stats) return toast('Ce JSON ne ressemble pas à une fiche.');
     if(confirmKey!=='import'){ confirmKey='import'; return render(); }
-    S=migrate(d); confirmKey=null; importText=''; commit('Fiche importée.'); }
+    S=finirImport(d); confirmKey=null; importText=''; commit('Fiche importée.'); }
 };
 function startConc(s){
   if(s.c){ const prev=S.conc; if(prev) dropConc(); S.conc=s.name; if(prev&&prev!==s.name) setTimeout(()=>toast(`Concentration sur ${prev} terminée → ${s.name}`),50); }
