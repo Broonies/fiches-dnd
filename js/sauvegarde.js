@@ -68,6 +68,7 @@ function setStatus(s){ status=s; const el=document.getElementById('sync'); if(el
 const STANDALONE = !campagne && !(window.claude && typeof window.claude.use==='function');
 function statusText(){ return {connecting:'Connexion…',online:'Synchronisé',saving:'Enregistrement…',offline:STANDALONE?'Enregistré sur cet appareil':'Hors ligne (sauvegarde locale)',readonly:'Lecture seule',error:'Erreur de sauvegarde'}[status]||status; }
 function save(){
+  if(campagne&&readOnly){ toast("Fiche d’un autre joueur : lecture seule."); if(ref) ref.get().then(s=>{ if(s.exists&&s.data().data){ S=migrate(clone(s.data().data)); render(); } }).catch(()=>{}); return; }
   cacheLocal();
   if(!ref || readOnly) return;
   dirty=true; setStatus('saving');
@@ -91,5 +92,5 @@ async function flush(){
   if(again){ again=false; flush(); }
 }
 function addLog(msg){ if(!msg) return; if(!Array.isArray(S.log)) S.log=[]; S.log.push({t:Date.now(),m:m2ft(String(msg))}); if(S.log.length>500) S.log=S.log.slice(-500); }
-function commit(msg,nolog){ if(msg&&!nolog) addLog(msg); save(); render(); if(msg) toast(msg); }
+function commit(msg,nolog){ if(msg&&!nolog) addLog(msg); save(); render(); if(msg&&!(campagne&&readOnly)) toast(msg); }
 

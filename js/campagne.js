@@ -75,6 +75,8 @@ async function campagneDb() {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'members', filter: 'campaign_id=eq.' + cid }, async p => { await loadPseudos(); listeners.forEach(f => f({ ...p, table: 'members' })); })
     .subscribe();
   window.addEventListener('beforeunload', () => sb.removeChannel(channel));
+  // Filet de sécurité si un événement en direct s'est perdu : on relit la liste en revenant sur l'appli.
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') listeners.forEach(f => f({ table: 'members' })); });
   const fail = e => { const err = new Error(sbErr(e)); err.code = e && e.code === '42501' ? 'invalid_argument' : (/fetch|network/i.test(String(e && e.message)) ? 'unavailable' : (e && e.code) || ''); return err; };
 
   let lastList = [];
