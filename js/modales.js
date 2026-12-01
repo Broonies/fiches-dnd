@@ -80,7 +80,7 @@ function renderModal(){
   }
   if(modal.type==='chars'){
     const M=modal;
-    const list=campagne?roster:(roster.length?roster:[summ(curId,S)]), mine=x=>!campagne||x.owner===sbUid;
+    const list=campagne?roster:(roster.length?roster:[summ(curId,S)]), mine=x=>!campagne||!x.owner||x.owner===sbUid;
     return `<div class="overlay" data-act="modalBg"><div class="modal" style="max-width:600px">
       <h2>Personnages</h2>
       <div class="sec" style="border-top:none;padding-top:0">${list.map(x=>`<div class="qrow">

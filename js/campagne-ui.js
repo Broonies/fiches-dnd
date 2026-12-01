@@ -83,6 +83,7 @@ document.getElementById('app').addEventListener('change', e => {
 
 /* Liste des fiches de la campagne reçue du serveur : choisir la fiche à afficher. */
 function campagneRoster() {
+  combatInit();
   setStatus("online");
   if (!roster.length) { curId = null; if (!(modal && modal.type === "chars")) A.charsOpen(); else render(); return; }
   if (!curId || !roster.some(x => x.id === curId)) {

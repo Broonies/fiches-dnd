@@ -6,8 +6,9 @@ function render(){
   let sel=null; try{ sel=[ae.selectionStart,ae.selectionEnd]; }catch(e){}
   const app=document.getElementById('app');
   if(ecran==='campagnes'){ app.innerHTML=ecranCampagnes(); document.title='Campagnes — fiches D&D'; return; }
+  if(ecran==='instance'){ app.innerHTML=m2ft(ecranInstance()); document.title='Combat — fiches D&D'; return; }
   app.innerHTML = m2ft((editing?`<div class="editbar"><span>✏️ Mode édition — tous les champs sont modifiables</span><button class="btn sm" data-act="toggleEdit">Terminer</button></div>`:'')
-    + miniBar() + topbar() + navTop() + `<main>${body()}</main>` + navBot() + `<footer>${esc(S.name).toUpperCase()} • ${esc(S.species).toUpperCase()} • ${esc(S.cls).toUpperCase()} ${esc(S.subclass).toUpperCase()} • NIVEAU ${S.level}</footer>` + renderModal()).replace(/(<(h3|button|summary)\b[^>]*>)([\s\S]*?)(<\/\2>)/g,(m0,a,t,inner,c)=>a+inner.replace(/\p{Extended_Pictographic}\uFE0F?\s?/gu,'')+c).split('@@PORTRAIT@@').join(portraitOK()?esc(portraitSrc()):'');
+    + combatBanner() + miniBar() + topbar() + navTop() + `<main>${body()}</main>` + navBot() + `<footer>${esc(S.name).toUpperCase()} • ${esc(S.species).toUpperCase()} • ${esc(S.cls).toUpperCase()} ${esc(S.subclass).toUpperCase()} • NIVEAU ${S.level}</footer>` + renderModal()).replace(/(<(h3|button|summary)\b[^>]*>)([\s\S]*?)(<\/\2>)/g,(m0,a,t,inner,c)=>a+inner.replace(/\p{Extended_Pictographic}\uFE0F?\s?/gu,'')+c).split('@@PORTRAIT@@').join(portraitOK()?esc(portraitSrc()):'');
   if(key){
     const el=app.querySelector(`[data-${mk==='m'?'mbind':'bind'}="${CSS.escape(key)}"]`);
     if(el){ el.focus(); try{ if(sel&&sel[0]!=null) el.setSelectionRange(sel[0],sel[1]); }catch(e){} }
@@ -177,7 +178,7 @@ function combatDash(){
   return `<div class="dash">
     <div class="col c1">${blk(1,hpCard())}${blk(2,statTiles())}${blk(3,statusCard())}${blk(30,abilCard())}${blk(31,restCard())}</div>
     <div class="col c2">${blk(4,beastPanel())}${blk(5,roundCard())}${blk(6,attacksCard())}${blk(7,quickSpells())}${isGrung()?blk(20,poisonCard()):''}${blk(21,condCard())}${blk(22,foesCard())}${blk(32,armorCard())}</div>
-    <div class="col c3">${isDruid()?blk(8,wildQuick()):''}${blk(9,resCard())}${hasFam()?blk(23,famMini()):''}${blk(24,journalMini())}</div>
+    <div class="col c3">${isDruid()?blk(8,wildQuick()):''}${blk(7,groupeCard())}${blk(9,resCard())}${hasFam()?blk(23,famMini()):''}${blk(24,journalMini())}</div>
   </div>`;
 }
 function levelSection(){
