@@ -38,14 +38,15 @@ async function saveFile(name,data,type,okMsg){
 async function importAllFile(file){
   if(!file) return; let d;
   try{ d=JSON.parse(await file.text()); }catch(e){ return toast('Fichier illisible.'); }
-  if(!d||d.app!=='fiches-dnd'||!d.chars||typeof d.chars!=='object') return toast('Ce fichier n\'est pas une sauvegarde de personnages.');
+  const lu=lireImport(d); if(!lu) return toast('Format non reconnu : sauvegarde ou fiche de l\'appli, ou fiche Daelynn.');
+  d={app:'fiches-dnd',chars:lu.chars,current:lu.current};
   let n=0;
   const idMap={};
   for(const [id0,c] of Object.entries(d.chars)){
     if(!/^[a-z0-9-]{1,40}$/i.test(id0)) continue;
     const id=idMap[id0]=campagne?newCharId():id0;
     if(!/^[a-z0-9-]{1,40}$/i.test(id)||!c||!c.data||!c.data.stats) continue;
-    const data=migrate(c.data); n++;
+    const data=finirImport(c.data); n++;
     try{ localStorage.setItem(sheetKey(id),JSON.stringify(data)); if(c.portrait&&/^data:image\/(jpeg|png|webp);base64,/.test(c.portrait)) localStorage.setItem(portKey(id),c.portrait); }catch(e){}
     const i=roster.findIndex(x=>x.id===id); if(i>=0) roster[i]=summ(id,data); else roster.push(summ(id,data));
     if(dbNS&&(campagne||!readOnly)){ try{ await dbNS.doc(sheetPath(id)).set({data:clone(data),updatedAt:new Date().toISOString()}); if(c.portrait) await dbNS.doc(portPath(id)).set({img:c.portrait,updatedAt:new Date().toISOString()}); }catch(e){} }

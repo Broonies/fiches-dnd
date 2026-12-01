@@ -52,3 +52,7 @@ Au démarrage, l’appli propose de créer ou de rejoindre une campagne (pseudo 
 ## Objets maison
 
 Dans le Sac, « Nouvel objet maison » crée un objet inventé par le MJ. Son crayon ouvre l’éditeur : description, harmonisation requise, charges (avec leur recharge) et modificateurs (CA, caractéristique en bonus ou fixée, jets de sauvegarde, compétence, attaques et dégâts avec une arme, attaques et DD des sorts, initiative, vitesse, PV max, résistance, immunité, avantage, autre effet). Les bonus s’appliquent tout seuls à la fiche tant que l’objet est équipé (★) et, s’il le demande, harmonisé ; une valeur négative fait une malédiction. Les résistances et immunités sont visibles par les alliés en combat.
+
+## Importer une fiche (JSON)
+
+« Importer un fichier » (Réglages, ou fenêtre Personnages dans une campagne) reconnaît trois formats : la sauvegarde de l’appli (plusieurs personnages), une fiche seule de l’appli, et l’ancienne fiche Daelynn (« Copier la fiche », collé dans un fichier .json). Les sorts importés sont reliés au catalogue (incantation, portée, durée, effet, texte du SRD). Dans une campagne, chaque fiche importée devient une nouvelle fiche en ligne, à toi.
