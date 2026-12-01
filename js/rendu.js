@@ -176,7 +176,7 @@ function journalMini(){ const L=(S.log||[]).slice(-6).reverse();
     ${L.map(e=>`<div class="logline"><span class="lt">${new Date(e.t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span><span>${esc(e.m)}</span></div>`).join('')||'<div class="small muted">Rien pour l\'instant.</div>'}</div>`; }
 function combatDash(){
   return `<div class="dash">
-    <div class="col c1">${blk(1,hpCard())}${blk(2,statTiles())}${blk(3,statusCard())}${blk(30,abilCard())}${blk(31,restCard())}</div>
+    <div class="col c1">${blk(0,actCard())}${blk(1,hpCard())}${blk(2,statTiles())}${blk(3,statusCard())}${blk(30,abilCard())}${blk(31,restCard())}</div>
     <div class="col c2">${blk(4,beastPanel())}${blk(5,roundCard())}${blk(6,attacksCard())}${blk(7,quickSpells())}${isGrung()?blk(20,poisonCard()):''}${blk(21,condCard())}${blk(22,foesCard())}${blk(32,armorCard())}</div>
     <div class="col c3">${isDruid()?blk(8,wildQuick()):''}${blk(7,groupeCard())}${blk(9,resCard())}${hasFam()?blk(23,famMini()):''}${blk(24,journalMini())}</div>
   </div>`;
