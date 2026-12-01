@@ -126,7 +126,7 @@ function hpCard(){
 function statTiles(){
   return `<div class="statgrid">
     <div class="qs"><b>${curAC()}</b><span>CA${S.shape?' forme':''}</span></div>
-    <div class="qs"><b>${fmt(m('DEX')+(+S.initMisc||0)-exP())}</b><span>Initiative</span></div>
+    <div class="qs"><b>${fmt(initVal())}</b><span>Initiative</span></div>
     <div class="qs">${editing?I('speed'):speedTile(speedTxt(S.shape&&shapeData()?shapeData().speed:S.speed))}<span>Vitesse</span></div>
     <div class="qs"><b>${spellDC()}</b><span>DD sorts</span></div>
   </div>`;
@@ -144,7 +144,7 @@ function statusCard(){
     ${S.exhaustion>0?`<div class="warnbox">${S.exhaustion>=6?`Épuisement 6 : ${esc(S.name)} meurt.`:`Épuisement ${S.exhaustion} : −${exP()} à tous tes jets de d20 (inclus dans tes bonus) et vitesse −${(1.5*S.exhaustion).toLocaleString('fr-FR')} m (incluse). Un repos long avec bain retire 1 niveau.`}</div>`:''}
   </div>`;
 }
-function abilCard(){ return `<div class="card"><h3>Caractéristiques <button class="linkbtn" data-act="tab" data-arg="stats">Compétences ${ic('chev',13)}</button></h3><div class="abil6">${SK.map(k=>`<div><small>${k}</small><b>${fmt(m(k))}</b><em>${S.stats[k]} · JS ${fmt(saveVal(k))}</em></div>`).join('')}</div></div>`; }
+function abilCard(){ return `<div class="card"><h3>Caractéristiques <button class="linkbtn" data-act="tab" data-arg="stats">Compétences ${ic('chev',13)}</button></h3><div class="abil6">${SK.map(k=>`<div><small>${k}</small><b>${fmt(m(k))}</b><em>${statAff(k)} · JS ${fmt(saveVal(k))}</em></div>`).join('')}</div></div>`; }
 function restCard(){ return `<div class="card show-m"><div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn big" data-act="shortRest">${ic('sun',17)}Repos court</button><button class="btn big" data-act="restOpen">${ic('moon',17)}Repos long</button></div></div>`; }
 function quickSpells(){
   const sl=slotsAt();
@@ -178,7 +178,7 @@ function combatDash(){
   return `<div class="dash">
     <div class="col c1">${blk(0,actCard())}${blk(1,hpCard())}${blk(2,statTiles())}${blk(3,statusCard())}${blk(30,abilCard())}${blk(31,restCard())}</div>
     <div class="col c2">${blk(4,beastPanel())}${blk(5,roundCard())}${blk(6,attacksCard())}${blk(7,quickSpells())}${isGrung()?blk(20,poisonCard()):''}${blk(21,condCard())}${blk(22,foesCard())}${blk(32,armorCard())}</div>
-    <div class="col c3">${isDruid()?blk(8,wildQuick()):''}${blk(7,groupeCard())}${blk(9,resCard())}${hasFam()?blk(23,famMini()):''}${blk(24,journalMini())}</div>
+    <div class="col c3">${isDruid()?blk(8,wildQuick()):''}${blk(7,groupeCard())}${blk(9,resCard())}${blk(10,effetsObjetsCard())}${hasFam()?blk(23,famMini()):''}${blk(24,journalMini())}</div>
   </div>`;
 }
 function levelSection(){
@@ -215,7 +215,7 @@ function header(){
   </div>
   <div class="quick">
     <div class="qs"><b>${curAC()}</b><span>CA${S.shape?' (forme)':''}</span></div>
-    <div class="qs"><b>${fmt(m('DEX')+(+S.initMisc||0)-exP())}</b><span>Initiative</span></div>
+    <div class="qs"><b>${fmt(initVal())}</b><span>Initiative</span></div>
     <div class="qs">${editing?I('speed'):speedTile(speedTxt(S.shape&&shapeData()?shapeData().speed:S.speed))}<span>Vitesse</span></div>
     <div class="qs"><b>${fmt(pb())}</b><span>Maîtrise</span></div>
     <div class="qs"><b>${passive()}</b><span>Perc. passive</span></div>
@@ -325,7 +325,7 @@ function body(){
 
 function tStats(){
   return `<div class="card"><h3>Caractéristiques</h3><div class="abil">${SK.map(k=>`
-    <div class="ab"><div class="l">${SL[k]}</div><div class="m">${fmt(m(k))}</div><div class="s">${editing?I('stats.'+k,{num:1}):S.stats[k]}</div></div>`).join('')}</div></div>
+    <div class="ab"><div class="l">${SL[k]}</div><div class="m">${fmt(m(k))}</div><div class="s">${editing?I('stats.'+k,{num:1}):statAff(k)}</div></div>`).join('')}</div></div>
   <div class="grid2">
     <div class="card"><h3>Jets de sauvegarde</h3>${SK.map(k=>`
       <div class="li"><span class="n">${editing?CB('saves.'+k):`<span class="dot ${S.saves[k]?'on':''}"></span>`} ${SL[k]}</span><span class="v">${fmt(saveVal(k))}</span></div>`).join('')}
@@ -635,10 +635,10 @@ function printBody(){
     <div class="sub">${esc(S.species)} · ${esc(S.cls)} ${esc(S.subclass)} · Niveau ${S.level} · ${(+S.xp||0).toLocaleString('fr-FR')} XP</div>
     <div class="sub">Historique : ${esc(S.background)} · ${esc(S.alignment)} · Taille ${esc(S.size)}</div></div></div>
   <h2>Combat</h2>
-  <div class="g g8">${[['CA',ac()],['Initiative',fmt(m('DEX')+(+S.initMisc||0)-exP())],['Vitesse',speedTxt(S.speed)],['PV max',hpMax()],['Dés de vie',S.level+'d'+hitDie()],['Maîtrise',fmt(pb())],['Perc. passive',passive()],['DD / att. sorts',spellDC()+' / '+fmt(spellAtk())]].map(([l,v])=>`<div class="box"><b style="${String(v).length>8?'font-size:10px':''}">${esc(v)}</b><span>${l}</span></div>`).join('')}</div>
+  <div class="g g8">${[['CA',ac()],['Initiative',fmt(initVal())],['Vitesse',speedTxt(S.speed)],['PV max',hpMax()],['Dés de vie',S.level+'d'+hitDie()],['Maîtrise',fmt(pb())],['Perc. passive',passive()],['DD / att. sorts',spellDC()+' / '+fmt(spellAtk())]].map(([l,v])=>`<div class="box"><b style="${String(v).length>8?'font-size:10px':''}">${esc(v)}</b><span>${l}</span></div>`).join('')}</div>
   <div class="g g3" style="margin-top:6px"><div>PV actuels : <span class="lines" style="display:inline-block;width:60px"></span></div><div>PV temporaires : <span class="lines" style="display:inline-block;width:60px"></span></div><div>Épuisement : ${S.exhaustion||0}</div></div>
   <h2>Caractéristiques & jets de sauvegarde</h2>
-  <div class="g g6">${SK.map(k=>`<div class="box"><span>${SL[k]}</span><b>${fmt(m(k))}</b><div>${S.stats[k]}</div><div style="font-size:10px">JS ${fmt(saveVal(k))}${S.saves[k]?' ●':''}</div></div>`).join('')}</div>
+  <div class="g g6">${SK.map(k=>`<div class="box"><span>${SL[k]}</span><b>${fmt(m(k))}</b><div>${statEff(k)}</div><div style="font-size:10px">JS ${fmt(saveVal(k))}${S.saves[k]?' ●':''}</div></div>`).join('')}</div>
   <div class="g g2">
     <div class="avoid"><h2>Compétences</h2><table>${S.skills.map(x=>`<tr><td><span class="dot ${x.prof||x.exp?'on':''}"></span>${esc(x.name)} <span class="mut">(${x.stat})</span></td><td style="text-align:right" class="k">${fmt(skillVal(x))}</td></tr>`).join('')}</table></div>
     <div><h2>Attaques</h2><table><tr><th>Nom</th><th>Toucher</th><th>Dégâts</th><th>Notes</th></tr>${S.attacks.map(a=>`<tr><td class="k">${esc(a.name)}</td><td>${fmt(atkHit(a))}</td><td>${esc(atkDmg(a))}</td><td class="mut">${esc(a.type)}${a.notes?' · '+esc(a.notes):''}</td></tr>`).join('')}</table>
@@ -690,6 +690,7 @@ function invCard(){
         ${I(`equipment.${i}.qty`,{num:1,cls:'q'})}
         ${I(`equipment.${i}.name`,{cls:'nm'})}
         <select data-bind="equipment.${i}.cat" class="catsel" title="Déplacer vers une autre catégorie">${INV_CATS.map(([c,cl])=>`<option value="${c}" ${(e.cat||autoCat(e.name))===c?'selected':''}>${cl}</option>`).join('')}</select>
+        ${objBtns(e,i)}
         <button class="btn sm danger delbtn" data-act="del" data-arg="equipment:${i}" title="Supprimer">${confirmKey===`equipment:${i}`?'OK ?':'×'}</button>
       </div>`).join('')}</div>`:'<div class="small muted" style="padding:4px 12px 10px">Rien ici pour l\'instant.</div>'}
     </details>`).join('')}
@@ -704,6 +705,7 @@ function tInv(){
     ${[['pc','PC'],['pa','PA'],['pe','PE'],['po','PO'],['pp','PP']].map(([k,l])=>`<div class="coin"><span>${l}</span>${I('coins.'+k,{num:1})}</div>`).join('')}
   </div></div>
   ${invCard()}
+  <div class="row" style="margin:-4px 0 12px"><button class="btn" data-act="objNew">🎁 Nouvel objet maison</button><span class="small muted">Objet inventé par le MJ : ses bonus s'appliquent à la fiche quand il est équipé (★).</span></div>
   <div class="card"><h3>Objets magiques harmonisés (max 3)</h3>
     ${[0,1,2].map(i=>`<div style="margin-bottom:6px">◇ ${I('attune.'+i,{style:'width:calc(100% - 24px)',ph:'—'})}</div>`).join('')}
   </div>`;

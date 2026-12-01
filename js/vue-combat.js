@@ -93,12 +93,12 @@ function actCard() {
   if (readOnly) return '';
   const b = (k, ic2, l, cls) => `<button class="btn big act-${cls}" data-act="actOpen" data-arg="${k}">${ic2} ${l}</button>`;
   return `<div class="card actcard"><h3>Que t'arrive-t-il ?</h3>
-    <div class="actgrid">${b('degats', '💥', 'Dégâts', 'dmg')}${b('soin', '💚', 'Soin', 'heal')}${b('boost', '✨', 'Boost', 'boost')}${b('autre', '🌫', 'Autre / environnement', 'env')}</div>
-    <button class="btn" data-act="jetOpen" style="width:100%;margin-top:8px">🎲 Noter un jet de dés</button></div>`;
+    <div class="actgrid">${b('degats', ic('sword', 17), 'Dégâts', 'dmg')}${b('soin', ic('plus', 17), 'Soin', 'heal')}${b('boost', ic('spark', 17), 'Boost', 'boost')}${b('autre', ic('drop', 17), 'Autre / environnement', 'env')}</div>
+    <button class="btn" data-act="jetOpen" style="width:100%;margin-top:8px;justify-content:center">${ic('dice', 16)} Noter un jet de dés</button></div>`;
 }
 function actModal() {
   const M = modal, k = M.kind;
-  const tabs = [['degats', '💥 Dégâts'], ['soin', '💚 Soin'], ['boost', '✨ Boost'], ['autre', '🌫 Autre']].map(([v, l]) => `<button class="${k === v ? 'act' : ''}" data-act="actTab" data-arg="${v}">${l}</button>`).join('');
+  const tabs = [['degats', 'Dégâts'], ['soin', 'Soin'], ['boost', 'Boost'], ['autre', 'Autre']].map(([v, l]) => `<button class="${k === v ? 'act' : ''}" data-act="actTab" data-arg="${v}">${l}</button>`).join('');
   const inp = (key, ph, type, extra) => `<input data-mbind="${key}" type="${type || 'text'}" value="${esc(M[key] || '')}" placeholder="${esc(ph)}" ${extra || ''}>`;
   const choix = (key, opts) => `<div class="radio">${opts.map(([v, l]) => `<button class="btn sm ${String(M[key]) === String(v) ? 'on' : ''}" data-act="actPick" data-arg="${key}|${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
   let corps = '';

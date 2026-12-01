@@ -24,21 +24,21 @@ let S = clone(DEFAULT);
 let editing=false, tab='combat', modal=null, confirmKey=null, importText='';
 let ref=null, status='connecting', readOnly=false, dirty=false, saving=false, again=false, saveT=null, retried=false, pendingRender=false;
 
-const m = k => Math.floor((((+S.stats[k])||0)-10)/2);
+const m = k => Math.floor((statEff(k)-10)/2);
 const fmt = n => (n>=0?'+':'')+n;
 const pb = () => Math.ceil(S.level/4)+1;
-const hpMax = () => S.hp.gains.slice(0,S.level).reduce((a,b)=>a+(+b||0),0) + m('CON')*S.level + (+S.hp.misc||0);
-const ac = () => { const a=S.armor; let d=a.dex?m('DEX'):0; if(a.dex && a.maxDex!=='' && a.maxDex!=null) d=Math.min(d,+a.maxDex); return (+a.base||0)+d+(a.shieldOn?(+a.shield||0):0)+(+a.misc||0); };
+const hpMax = () => S.hp.gains.slice(0,S.level).reduce((a,b)=>a+(+b||0),0) + m('CON')*S.level + (+S.hp.misc||0) + modB('hpMax');
+const ac = () => { const a=S.armor; let d=a.dex?m('DEX'):0; if(a.dex && a.maxDex!=='' && a.maxDex!=null) d=Math.min(d,+a.maxDex); return (+a.base||0)+d+(a.shieldOn?(+a.shield||0):0)+(+a.misc||0)+modB('ca'); };
 function formData(f){ const b=f.ref?BEAST(f.ref):null; if(b) return {name:b.n,cr:b.cr,ac:b.acn,acTxt:b.ac,speed:b.sp,st:b.st,b,notes:f.notes||'',fly:b.fly};
   return {name:f.name||'Forme',cr:f.cr||'0',ac:+f.ac||0,acTxt:String(f.ac||''),speed:f.speed||'',st:null,b:null,attacks:f.attacks||'',notes:f.notes||'',fly:/vol/.test(f.speed||'')}; }
 const formAC = fd => S.level>=3 ? Math.max(fd.ac, 13+m('SAG')) : fd.ac;
 const shapeData = () => { if(!S.shape) return null; const f=S.forms.find(f=>formData(f).name===S.shape); return f?formData(f):null; };
 const curAC = () => { const fd=shapeData(); return fd?formAC(fd):ac(); };
 const castableNow = s => !S.shape || S.level>=18 || s.src===LUNE;
-const spellDC = () => 8+pb()+m(castStat());
+const spellDC = () => 8+pb()+m(castStat())+modB('spellDC');
 const exP = () => 2*Math.max(0,Math.min(6,+S.exhaustion||0));
-const spellAtk = () => pb()+m(castStat())-exP();
-const speedTxt = t => { const x=Math.max(0,Math.min(6,+S.exhaustion||0)); t=m2ft(t); if(!x) return t; return String(t).replace(/(\d+)\s*ft\b/g,(_,n)=>Math.max(0,(+n)-5*x)+' ft'); };
+const spellAtk = () => pb()+m(castStat())+modB('spellAtk')-exP();
+const speedTxt = t => { const x=Math.max(0,Math.min(6,+S.exhaustion||0)); t=m2ft(t); const sb=modB('speed'); if(sb) t=String(t).replace(/(\d+)\s*ft\b/,(_,n)=>(+n+sb)+' ft'); if(!x) return t; return String(t).replace(/(\d+)\s*ft\b/g,(_,n)=>Math.max(0,(+n)-5*x)+' ft'); };
 const CONDITIONS = [
   ['À terre','Déplacement en rampant (coût double). Désavantage à tes attaques. Attaques contre toi : avantage à 1,50 m, désavantage au-delà.'],
   ['Agrippé','Vitesse 0. Désavantage aux attaques contre d\'autres cibles que l\'agrippeur. L\'agrippeur peut te déplacer.'],
@@ -86,18 +86,18 @@ const cantripMax = (l=S.level) => { const c=CL(); if(!c||!c.cant) return 0; retu
 const slotsAt = (l=S.level) => { const c=CL(), L=Math.min(20,Math.max(1,l)); if(!c||!c.cast) return []; if(c.cast==='full') return SLOTS[L]; if(c.cast==='half') return HALF_SLOTS[L]; if(c.cast==='pact') return pactSlots(L); return []; };
 const tier = (l=S.level) => l>=17?4:l>=11?3:l>=5?2:1;
 const shDie = (l=S.level) => l>=17?'2d6':l>=11?'1d12':l>=5?'1d10':'1d8';
-const saveVal = k => m(k)+(S.saves[k]?pb():0)+(k==='CON'&&S.shape&&S.level>=6?m('SAG'):0)-exP();
-const skillVal = (s,pas) => (pas?0:-exP())+m(s.stat)+(s.exp?2*pb():s.prof?pb():0)+(s.wis&&S.choices.order!=='Gardien'?Math.max(1,m('SAG')):0)+(+s.misc||0);
+const saveVal = k => m(k)+(S.saves[k]?pb():0)+(k==='CON'&&S.shape&&S.level>=6?m('SAG'):0)+modB('saveAll')+modB('save',k)-exP();
+const skillVal = (s,pas) => (pas?0:-exP())+m(s.stat)+(s.exp?2*pb():s.prof?pb():0)+(s.wis&&S.choices.order!=='Gardien'?Math.max(1,m('SAG')):0)+(+s.misc||0)+modB('skill',s.name);
 const passive = () => { const p=S.skills.find(s=>s.name==='Perception'); return 10+(p?skillVal(p,true):m('SAG')); };
 function dice(a){
   if(a.scale==='shillelagh') return shDie();
   if(a.scale==='cantrip'){ const r=/^(\d+)d(\d+)$/.exec((a.die||'').trim()); if(r) return (r[1]*tier())+'d'+r[2]; }
   return a.die||'';
 }
-const atkHit = a => a.kind==='spell' ? spellAtk() : m(a.stat)+(a.prof?pb():0)+(+a.misc||0)-exP();
+const atkHit = a => a.kind==='spell' ? spellAtk() : m(a.stat)+(a.prof?pb():0)+(+a.misc||0)+modB('atk')-exP();
 function atkDmg(a){
   let bonus = 0;
-  if(a.kind==='weapon') bonus = m(a.stat)+(+a.dmgMisc||0);
+  if(a.kind==='weapon') bonus = m(a.stat)+(+a.dmgMisc||0)+modB('dmg');
   else if(S.level>=7 && S.choices.fury==='potent' && a.scale==='cantrip') bonus = m('SAG');
   return dice(a) + (bonus? (bonus>0?'+':'')+bonus : '');
 }
