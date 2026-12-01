@@ -43,7 +43,7 @@ function campPseudo() {
   return p;
 }
 function campOuvrir(c) {
-  try { localStorage.setItem('campagne-active', JSON.stringify(c)); localStorage.setItem('mode-fiches', 'campagne'); } catch (e) {}
+  try { localStorage.setItem('campagne-active', JSON.stringify(c)); localStorage.setItem('mode-fiches', 'campagne'); sessionStorage.setItem('choisir-perso', '1'); } catch (e) {}
   location.hash = 'combat'; location.reload();
 }
 
@@ -85,12 +85,14 @@ document.getElementById('app').addEventListener('change', e => {
 function campagneRoster() {
   combatInit();
   setStatus("online");
-  if (!roster.length) { curId = null; if (!(modal && modal.type === "chars")) A.charsOpen(); else render(); return; }
+  // En entrant dans la campagne (ou si elle est vide) : « Choisis ton personnage ».
+  let choisir = false; try { choisir = sessionStorage.getItem("choisir-perso") === "1"; sessionStorage.removeItem("choisir-perso"); } catch (e) {}
+  if (!roster.length || choisir) { if (!roster.some(x => x.id === curId)) curId = null; if (!(modal && (modal.type === "choix" || modal.type === "chars"))) A.persoChoix(); else render(); return; }
   if (!curId || !roster.some(x => x.id === curId)) {
     const mine = roster.find(x => x.owner === sbUid) || roster[0];
     curId = null; switchChar(mine.id); return;
   }
-  if (modal && modal.type === "chars") render();
+  if (modal && (modal.type === "chars" || modal.type === "choix")) render();
 }
 A.importAllPick2 = () => { const f = document.getElementById("importAllFile2"); if (f) f.click(); };
 NOUNDO.add("importAllPick2");
