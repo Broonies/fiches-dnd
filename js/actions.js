@@ -63,7 +63,7 @@ const A = {
   async charDel(id){ if(confirmKey!=='cdel:'+id){ confirmKey='cdel:'+id; return render(); } confirmKey=null;
     const r=roster.find(x=>x.id===id); roster=roster.filter(x=>x.id!==id); cacheRoster();
     try{ localStorage.removeItem(sheetKey(id)); localStorage.removeItem(portKey(id)); }catch(e){}
-    if(dbNS&&!readOnly){ try{ await dbNS.doc(sheetPath(id)).delete(); await dbNS.doc(portPath(id)).delete(); await rosterRef.set({list:roster}); }catch(e){ toast('Suppression en ligne impossible.'); } }
+    if(dbNS&&(campagne||!readOnly)){ try{ await dbNS.doc(sheetPath(id)).delete(); await dbNS.doc(portPath(id)).delete(); await rosterRef.set({list:roster}); }catch(e){ toast('Suppression en ligne impossible.'); } }
     if(id===curId){ if(roster.length) await switchChar(roster[0].id); else curId=null; modal={type:'chars',mode:'blank',cls:'Guerrier',level:1,from:curId,name:''}; }
     render(); toast(`${r?r.name:'Personnage'} supprimé.`); },
   async charCreate(){ const M=modal; let data;
@@ -78,7 +78,7 @@ const A = {
     const id=newCharId();
     try{ localStorage.setItem(sheetKey(id),JSON.stringify(data)); }catch(e){}
     ensureRoster(); roster.push(summ(id,data)); cacheRoster();
-    if(dbNS&&!readOnly){ try{ await dbNS.doc(sheetPath(id)).set({data:clone(data),updatedAt:new Date().toISOString()}); await rosterRef.set({list:roster}); }catch(e){ toast('Création enregistrée sur cet appareil seulement.'); } }
+    if(dbNS&&(campagne||!readOnly)){ try{ await dbNS.doc(sheetPath(id)).set({data:clone(data),updatedAt:new Date().toISOString()}); await rosterRef.set({list:roster}); }catch(e){ toast('Création enregistrée sur cet appareil seulement.'); } }
     await switchChar(id); toast(`${data.name} créé.`); },
   async pwaInstall(){ if(!pwaPrompt) return; pwaPrompt.prompt(); try{ await pwaPrompt.userChoice; }catch(e){} pwaPrompt=null; render(); },
   async appInstall(){ if(!deskNS||!deskNS.install) return; try{ const r=await deskNS.install.request(); if(r==='installed'){ deskState='installed'; toast('Application installée sur cet ordinateur.'); render(); } else if(r==='cancelled') toast('Installation annulée.'); else toast('Installation impossible ici.'); }catch(e){ toast('Installation impossible ici.'); } },

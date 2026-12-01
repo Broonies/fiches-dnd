@@ -48,7 +48,7 @@ async function importAllFile(file){
     const data=migrate(c.data); n++;
     try{ localStorage.setItem(sheetKey(id),JSON.stringify(data)); if(c.portrait&&/^data:image\/(jpeg|png|webp);base64,/.test(c.portrait)) localStorage.setItem(portKey(id),c.portrait); }catch(e){}
     const i=roster.findIndex(x=>x.id===id); if(i>=0) roster[i]=summ(id,data); else roster.push(summ(id,data));
-    if(dbNS&&!readOnly){ try{ await dbNS.doc(sheetPath(id)).set({data:clone(data),updatedAt:new Date().toISOString()}); if(c.portrait) await dbNS.doc(portPath(id)).set({img:c.portrait,updatedAt:new Date().toISOString()}); }catch(e){} }
+    if(dbNS&&(campagne||!readOnly)){ try{ await dbNS.doc(sheetPath(id)).set({data:clone(data),updatedAt:new Date().toISOString()}); if(c.portrait) await dbNS.doc(portPath(id)).set({img:c.portrait,updatedAt:new Date().toISOString()}); }catch(e){} }
   }
   cacheRoster(); if(rosterRef&&!readOnly) rosterRef.set({list:roster}).catch(()=>{});
   const t0=d.current&&d.chars[d.current]?d.current:Object.keys(d.chars)[0], target=idMap[t0]||t0;

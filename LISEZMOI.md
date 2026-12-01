@@ -44,6 +44,7 @@ Cette œuvre inclut du matériel issu du System Reference Document 5.2.1 (« SRD
 Au démarrage, l’appli propose de créer ou de rejoindre une campagne (pseudo + code à 6 caractères), ou de rester sur les fiches de l’appareil. Les fiches d’une campagne sont enregistrées en ligne sur Supabase et partagées avec tout le groupe ; chacun ne peut modifier que les siennes (connexion anonyme propre à chaque appareil).
 
 - Schéma de la base : `supabase/001_campagnes.sql` (à exécuter dans le SQL Editor de Supabase), annulation : `supabase/001_campagnes_annulation.sql`.
+- Instance de combat : `supabase/002_combat.sql` (après 001), annulation : `supabase/002_combat_annulation.sql`. « Début du combat » lance ou rejoint le combat de la campagne ; chacun voit les PV, la CA et les états de ses alliés (jamais les ennemis) ; « Round suivant » et « Fin du combat » s’appliquent à tout le groupe.
 - Dans Supabase, activer Authentication → Sign In / Providers → **Allow anonymous sign-ins**.
 - L’adresse du projet et la clé publique sont dans `js/campagne.js` (elles sont faites pour être publiques).
 - Si un appareil perd ses données de navigateur, il ne peut plus modifier ses fiches : exporte-les régulièrement.

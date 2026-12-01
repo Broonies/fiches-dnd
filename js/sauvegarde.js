@@ -12,7 +12,7 @@ const summ = (id,o) => ({id,name:o.name||'Sans nom',cls:o.cls||'',sub:o.subclass
 function cacheLocal(){ if(!curId) return; try{ localStorage.setItem(sheetKey(curId),JSON.stringify(S)); }catch(e){} }
 function cacheRoster(){ try{ localStorage.setItem(LSK('roster'),JSON.stringify(roster)); }catch(e){} }
 function ensureRoster(){ if(!curId) return; if(!roster.some(x=>x.id===curId)) roster.push(summ(curId,S)); }
-function syncRoster(){ if(!curId) return; ensureRoster(); const sm=summ(curId,S), i=roster.findIndex(x=>x.id===curId); if(JSON.stringify(roster[i])!==JSON.stringify(sm)){ roster[i]=sm; cacheRoster(); if(rosterRef&&!readOnly) rosterRef.set({list:roster}).catch(()=>{}); } }
+function syncRoster(){ if(!curId) return; ensureRoster(); const sm=summ(curId,S), i=roster.findIndex(x=>x.id===curId); if(JSON.stringify({...roster[i],...sm})!==JSON.stringify(roster[i])){ roster[i]={...roster[i],...sm}; cacheRoster(); if(rosterRef&&!readOnly) rosterRef.set({list:roster}).catch(()=>{}); } }
 const SPECIES=['Aasimar','Drakéide','Elfe','Gnome','Goliath','Grung','Halfelin','Humain','Nain','Orc','Tieffelin'];
 const BACKGROUNDS=['Acolyte','Artisan','Charlatan','Criminel','Ermite','Fermier','Garde','Guide','Marchand','Marin','Noble','Sage','Saltimbanque','Scribe','Soldat','Voyageur'];
 const uiOther={};

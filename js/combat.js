@@ -14,7 +14,7 @@ function combatStats() {
   };
 }
 const dansCombat = () => !!(combat && curId && participants.some(p => p.character_id === curId && p.user_id === sbUid));
-const peutJouer = () => campagne && curId && !readOnly && roster.some(x => x.id === curId && x.owner === sbUid);
+const peutJouer = () => { const r = roster.find(x => x.id === curId); return !!(campagne && curId && !readOnly && r && (!r.owner || r.owner === sbUid)); };
 
 async function combatReload() {
   if (!campagne) return;

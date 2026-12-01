@@ -117,6 +117,8 @@ async function campagneDb() {
       if (field === 'data') {
         const { error } = await sb.from('characters').upsert({ id, campaign_id: cid, data: v.data });
         if (error) throw fail(error);
+        // Nouvelle fiche : on relit la liste sans attendre l'événement en direct (qui peut arriver avant l'abonnement).
+        if (!lastList.some(x => x.id === id)) listeners.forEach(f => f({ table: 'members' }));
       } else {
         const { error } = await sb.from('characters').update({ portrait: v.img || null }).eq('id', id);
         if (error) throw fail(error);
