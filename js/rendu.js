@@ -723,7 +723,7 @@ function tNotes(){
 }
 
 function tOpts(){
-  return `<div class="card"><h3>Sources</h3><div class="small muted">${esc(SRD_ATTRIBUTION)}</div></div><div class="card"><h3>Sauvegarde</h3>
+  return `<div class="card"><h3>Animations</h3><div class="row" style="justify-content:space-between"><span class="small muted">Effets visuels quand tu lances un sort ou notes des dégâts, un soin, un boost.</span><button class="btn sm" data-act="animToggle">${animOn()?'Désactiver':'Activer'}</button></div></div><div class="card"><h3>Sources</h3><div class="small muted">${esc(SRD_ATTRIBUTION)}</div></div><div class="card"><h3>Sauvegarde</h3>
     <div class="li"><span>État</span><span class="sync ${STANDALONE&&status==='offline'?'online':status}"><i></i> ${statusText()}</span></div>
     <div class="small muted" style="margin-top:6px">${STANDALONE?'Chaque modification est enregistrée automatiquement sur cet appareil (dans le navigateur / l\'application). Pour passer d\'un appareil à l\'autre, utilise Exporter puis Importer plus bas. Pense à exporter de temps en temps : c\'est ta sauvegarde.':'La fiche est enregistrée en ligne automatiquement et se synchronise entre tes appareils. Si tu la partages (bouton Partager de la page), les personnes en lecture seule la voient sans pouvoir la modifier.'}</div>
   </div>

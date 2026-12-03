@@ -56,3 +56,8 @@ Dans le Sac, « Nouvel objet maison » crée un objet inventé par le MJ. Son cr
 ## Importer une fiche (JSON)
 
 « Importer un fichier » (Réglages, ou fenêtre Personnages dans une campagne) reconnaît trois formats : la sauvegarde de l’appli (plusieurs personnages), une fiche seule de l’appli, et l’ancienne fiche Daelynn (« Copier la fiche », collé dans un fichier .json). Les sorts importés sont reliés au catalogue (incantation, portée, durée, effet, texte du SRD). Dans une campagne, chaque fiche importée devient une nouvelle fiche en ligne, à toi.
+
+## Groupe et animations
+
+- **Groupe** (bouton dans l’en-tête, en campagne) : une carte par personnage de la campagne avec PV, CA, Perception passive, DD des sorts, vitesse et états, mise à jour en direct, hors combat aussi.
+- **Animations** : un effet visuel par type (feu, froid, foudre, tonnerre, acide, poison, nécrotique, radiant, psychique, force, coup physique, soin, boost, contrôle, environnement, magie) quand on lance un sort ou qu’on note des dégâts, un soin, un boost ou un effet d’environnement. En combat, la ligne d’un allié s’illumine quand il agit. Désactivables dans les Réglages (et coupées si le système demande moins d’animations).

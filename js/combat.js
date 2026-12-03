@@ -123,7 +123,7 @@ function participantRow(p, big) {
   const s = p.stats || {}, mine = p.character_id === curId && p.user_id === sbUid;
   const max = Math.max(1, +s.max || 1), pct = Math.max(0, Math.min(100, (+s.hp || 0) / max * 100));
   const etat = s.hp <= 0 ? (s.death ? `À terre · ${s.death.s} ✓ / ${s.death.f} ✗` : 'À terre') : '';
-  return `<div class="allie ${mine ? 'moi' : ''} ${s.hp <= 0 ? 'ko' : ''}">
+  return `<div class="allie ${mine ? 'moi' : ''} ${s.hp <= 0 ? 'ko' : ''}" data-cid="${esc(p.character_id)}">
     <div class="ini">${mine ? `<input type="number" data-combat="init" value="${p.initiative ?? ''}" placeholder="Init." aria-label="Mon initiative">` : `<b>${p.initiative ?? '–'}</b>`}</div>
     <div class="qui"><b>${esc(s.name || '?')}</b><span>${esc([s.cls, s.level ? 'niv ' + s.level : '', s.pseudo].filter(Boolean).join(' · '))}</span></div>
     <div class="pv"><div class="bar"><i class="${pct < 34 ? 'low' : ''}" style="width:${pct}%"></i></div><span>${+s.hp || 0} / ${max}${s.temp ? ` <em>+${s.temp}</em>` : ''} PV</span></div>

@@ -45,7 +45,7 @@ function carteMembre(id, g) {
   const chips = [s.hp <= 0 ? (s.death ? `À terre · ${s.death.s} ✓ / ${s.death.f} ✗` : 'À terre') : '', s.conc ? 'Concentration : ' + s.conc : '',
     s.shape ? 'Forme : ' + s.shape : '', s.exh ? 'Épuisement ' + s.exh : '', ...(s.cond || []),
     (s.res || []).length ? 'Rés. ' + s.res.join(', ').toLowerCase() : '', (s.imm || []).length ? 'Imm. ' + s.imm.join(', ').toLowerCase() : ''].filter(Boolean);
-  return `<div class="membre ${mine ? 'moi' : ''} ${s.hp <= 0 ? 'ko' : ''}">
+  return `<div class="membre ${mine ? 'moi' : ''} ${s.hp <= 0 ? 'ko' : ''}" data-cid="${esc(id)}">
     <div class="mtete"><div><b>${esc(s.name || '?')}</b>${enCombat ? ' <span class="tag src">en combat</span>' : ''}<div class="small muted">${esc([s.species, s.cls, s.sub].filter(Boolean).join(' · '))} · niv ${s.level || '?'} · ${esc(r.pseudo || (mine ? campagne.pseudo : '?'))}</div></div>
       <button class="btn sm" data-act="${id === curId ? 'groupeFermer' : 'persoJouer'}" data-arg="${esc(id)}">${id === curId ? 'Ma fiche' : mine ? 'Jouer' : 'Voir'}</button></div>
     <div class="pv"><div class="bar"><i class="${pct < 34 ? 'low' : ''}" style="width:${pct}%"></i></div><span>${+s.hp || 0} / ${max} PV${s.temp ? ` · +${s.temp} temp.` : ''}</span></div>
