@@ -394,3 +394,39 @@ footer{display:none}
 }
 @media(min-width:1001px){ .show-m{display:none!important} }
 .topbar.hero{background:none;border:none;box-shadow:none;padding:0;border-radius:0}
+/* ---------- Animations par type d'effet ---------- */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:9998;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:fx-fond 1.4s ease-out forwards}
+@keyframes fx-fond{0%{background:transparent}15%{background:radial-gradient(circle,color-mix(in srgb,var(--c1) 35%,transparent),transparent 65%)}100%{background:transparent}}
+.fx-coeur{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,var(--c2),var(--c1) 55%,transparent 70%);animation:fx-coeur 1.2s ease-out forwards}
+@keyframes fx-coeur{0%{transform:scale(.2);opacity:0}25%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(2.6)}}
+.fx i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--c1);box-shadow:0 0 10px var(--c2);opacity:0}
+.fx-titre{position:absolute;bottom:22%;left:0;right:0;text-align:center;font-family:Cinzel,serif;font-size:clamp(22px,4vw,40px);color:var(--c2);text-shadow:0 0 18px var(--c1),0 0 4px #000;animation:fx-titre 1.4s ease-out forwards}
+@keyframes fx-titre{0%{opacity:0;transform:translateY(12px)}20%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
+@keyframes fx-burst{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(42vmin) scale(.4)}}
+.fx-burst i{animation:fx-burst .9s var(--d) ease-out forwards}
+.fx-shards i{width:4px;height:22px;margin:-11px 0 0 -2px;border-radius:2px;background:var(--c2);animation:fx-burst 1s var(--d) ease-out forwards}
+.fx-rays i{width:3px;height:40vmin;margin:0 0 0 -1px;border-radius:2px;background:linear-gradient(var(--c2),transparent);box-shadow:none;transform-origin:top center;animation:fx-rays 1s var(--d) ease-out forwards}
+@keyframes fx-rays{0%{opacity:0;transform:rotate(var(--a)) scaleY(.1)}30%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) scaleY(1)}}
+.fx-wave i{width:40px;height:40px;margin:-20px 0 0 -20px;background:transparent;border:3px solid var(--c1);animation:fx-wave 1.2s var(--d) ease-out forwards}
+@keyframes fx-wave{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(14)}}
+.fx-rise i{left:var(--x);top:auto;bottom:-20px;width:12px;height:12px;animation:fx-rise 1.3s var(--d) ease-out forwards}
+@keyframes fx-rise{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-75vh)}}
+.fx-drip i{left:var(--x);top:-20px;width:9px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:fx-drip 1.2s var(--d) ease-in forwards}
+@keyframes fx-drip{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(80vh)}}
+.fx-mist i{left:var(--x);width:30vmin;height:12vmin;border-radius:50%;filter:blur(18px);box-shadow:none;animation:fx-mist 1.4s var(--d) ease-out forwards}
+@keyframes fx-mist{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}40%{opacity:.45}100%{opacity:0;transform:translate(-30%,-60%) scale(1.4)}}
+.fx-drain i{animation:fx-drain 1.2s var(--d) ease-in forwards}
+@keyframes fx-drain{0%{opacity:0;transform:rotate(var(--a)) translateX(45vmin)}30%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(0) scale(.3)}}
+.fx-shield .fx-coeur{border-radius:28px;background:transparent;border:4px solid var(--c1);box-shadow:0 0 30px var(--c1),inset 0 0 30px var(--c2)}
+.fx-shield i{left:var(--x);top:auto;bottom:10%;width:8px;height:8px;animation:fx-rise 1.2s var(--d) ease-out forwards}
+.fx-spiral i{animation:fx-spiral 1.2s var(--d) ease-in-out forwards}
+@keyframes fx-spiral{0%{opacity:0;transform:rotate(var(--a)) translateX(30vmin)}30%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--a) + 540deg)) translateX(0)}}
+.fx-bolt{animation:fx-flash .7s ease-out forwards}
+@keyframes fx-flash{0%,100%{background:transparent}10%{background:color-mix(in srgb,var(--c2) 45%,transparent)}25%{background:transparent}35%{background:color-mix(in srgb,var(--c2) 30%,transparent)}}
+.fx-bolt i{left:var(--x);top:0;width:3px;height:100vh;margin:0;border-radius:0;background:linear-gradient(transparent,var(--c2),var(--c1),transparent);animation:fx-bolt .6s var(--d) steps(2) forwards}
+@keyframes fx-bolt{0%{opacity:0}30%{opacity:1}60%{opacity:.2}80%{opacity:1}100%{opacity:0}}
+.fx-slash i{width:60vmin;height:4px;margin:-2px 0 0 -30vmin;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c2),transparent);box-shadow:none;animation:fx-slash .55s var(--d) ease-out forwards}
+@keyframes fx-slash{0%{opacity:0;transform:rotate(-35deg) translateX(-40vmin)}40%{opacity:1}100%{opacity:0;transform:rotate(-35deg) translateX(40vmin)}}
+.fx-halo{animation:fx-halo 1.5s ease-out}
+@keyframes fx-halo{0%{box-shadow:0 0 0 0 var(--c1)}30%{box-shadow:0 0 0 3px var(--c1),0 0 24px var(--c1)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion: reduce){.fx,.fx-halo,.combat-flash{display:none!important;animation:none!important}}
