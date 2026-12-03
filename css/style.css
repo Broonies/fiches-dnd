@@ -101,6 +101,10 @@ input[type=checkbox]{accent-color:#6aaa48;width:16px;height:16px;vertical-align:
 .spell .meta{font-size:13px;color:var(--mut)}
 .spell .eff{font-size:14px;color:#a8c890;margin-top:2px}
 .qrow .avatar{width:36px;height:36px;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--leaf);flex:none}
+.membres{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.membre{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.membre.moi{border-color:var(--leaf)}.membre.ko{border-color:#d66}
+.membre .mtete{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.membre .pv{font-size:13px}.membre .mstats{display:flex;flex-wrap:wrap;gap:12px}.membre .mstats small{display:block;font-size:10px;color:var(--mut)}
+.membre .etats{display:flex;flex-wrap:wrap;gap:4px}.membre .chip{font-size:11.5px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.07)}
 .modrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.modrow select,.modrow input{max-width:220px}.tag.ok{background:rgba(120,210,120,.15);color:var(--leaf)}
 .actgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actgrid .btn{justify-content:center;font-weight:700;min-height:52px}
 .act-dmg{border-color:rgba(230,100,80,.6)!important;background:rgba(230,100,80,.12)!important}.act-heal{border-color:rgba(120,210,120,.6)!important;background:rgba(120,210,120,.12)!important}
